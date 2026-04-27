@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SURF·SVQ — Dashboard</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap');
 :root{--bg:#08101a;--surface:#0e1c2a;--card:#132030;--border:rgba(255,255,255,0.07);--accent:#00c8f0;--green:#00e676;--yellow:#ffc107;--orange:#ff9800;--red:#f44336;--text:#b8d0e0;--muted:rgba(184,208,224,0.4);--fh:'Archivo Black',sans-serif;--fb:'Archivo',sans-serif;}
 *{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);font-family:var(--fb);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body{background:var(--bg);font-family:var(--fb);color:var(--text);min-height:100vh;}
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.025) 2px,rgba(0,0,0,0.025) 4px);}
 .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 18px 80px;}
 .hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;gap:20px;flex-wrap:wrap;}
@@ -50,10 +49,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .spot-name{font-family:var(--fh);font-size:13px;color:#fff;letter-spacing:-.2px;line-height:1.2;}
 .spot-type{font-size:9px;color:var(--muted);font-weight:300;letter-spacing:.5px;margin-top:2px;}
 .spot-hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.score-badge{font-family:var(--fh);font-size:19px;line-height:1;min-width:30px;text-align:right;}
-.score-badge.loading{font-size:11px;opacity:.5;}
+.score-badge{font-family:var(--fh);font-size:19px;line-height:1;min-width:30px;text-align:right;transition:color .3s;}
 .mini-meter{width:55px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
-.mini-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--yellow) 40%,var(--green));}
+.mini-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--yellow) 40%,var(--green));transition:width .6s;}
 .spot-dist{font-size:9px;color:var(--muted);font-weight:300;white-space:nowrap;}
 .spot-arrow{font-size:12px;color:var(--muted);transition:transform .25s;}
 .spot-row.open .spot-arrow{transform:rotate(180deg);}
@@ -61,7 +59,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .lv-all{background:rgba(0,230,118,.15);color:var(--green);}
 .lv-int{background:rgba(0,200,240,.15);color:var(--accent);}
 .lv-adv{background:rgba(255,152,0,.15);color:var(--orange);}
-.lv-exp{background:rgba(244,67,54,.15);color:var(--red);}
 .spot-detail{display:none;background:var(--surface);border-top:1px solid rgba(255,255,255,0.05);padding:18px 16px 20px;}
 .spot-row.open .spot-detail{display:block;}
 .loading-bar{display:flex;align-items:center;gap:10px;padding:14px;background:rgba(0,200,240,.05);border:1px solid rgba(0,200,240,.15);border-radius:8px;margin-bottom:14px;font-size:11px;color:var(--accent);}
@@ -69,15 +66,15 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes spin{to{transform:rotate(360deg);}}
 .real-data-banner{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:7px;margin-bottom:14px;font-size:10px;color:var(--green);}
 .cached-banner{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,193,7,.05);border:1px solid rgba(255,193,7,.15);border-radius:7px;margin-bottom:14px;font-size:10px;color:var(--yellow);}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
-@media(max-width:580px){.detail-grid{grid-template-columns:1fr;}}
-.detail-block{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;}
-.db-title{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:500;}
 .metrics-live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
 .metric-box{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;text-align:center;}
 .metric-box .ml{font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px;}
 .metric-box .mv{font-family:var(--fh);font-size:18px;color:#fff;line-height:1;}
 .metric-box .ms{font-size:9px;color:var(--muted);margin-top:2px;}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+@media(max-width:580px){.detail-grid{grid-template-columns:1fr;}.metrics-live{grid-template-columns:repeat(3,1fr);}}
+.detail-block{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;}
+.db-title{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:500;}
 .cond-list{list-style:none;}
 .cond-list li{font-size:11px;font-weight:300;color:var(--text);padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:baseline;gap:8px;line-height:1.5;}
 .cond-list li:last-child{border:none;}
@@ -123,284 +120,364 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <div id="app"></div>
 <div class="disclaimer">
   <b>⚠️ Datos reales de Stormglass.io</b> — actualizados al abrir cada spot (caché 24h para conservar las 10 peticiones diarias).
-  Confirma siempre con <b>Windguru</b> y <b>Surf-Forecast</b> antes de hacer el viaje. Los links abren directamente el spot correcto.
+  Confirma siempre con <b>Windguru</b> y <b>Surf-Forecast</b> antes de hacer el viaje.
 </div>
 </div>
 
 <script>
 document.getElementById('liveDate').textContent = new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 
-const SG_KEY = 'f361bc26-4215-11f1-9fff-0242ac120004-f361bcda-4215-11f1-9fff-0242ac120004';
-const CACHE_KEY = 'surfsvq_cache_v1';
-const TODAY = new Date().toDateString();
+var SG_KEY = 'f361bc26-4215-11f1-9fff-0242ac120004-f361bcda-4215-11f1-9fff-0242ac120004';
+var CACHE_KEY = 'surfsvq_v2';
+var TODAY = new Date().toDateString();
 
 function getCache(){ try{ return JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'); }catch(e){ return {}; } }
-function setCache(c){ localStorage.setItem(CACHE_KEY,JSON.stringify(c)); }
-function getCached(id){ const c=getCache(); return (c[id] && c[id].date===TODAY) ? c[id].data : null; }
-function saveCache(id,data){ const c=getCache(); c[id]={date:TODAY,data}; setCache(c); }
-function countTodayRequests(){ const c=getCache(); return Object.values(c).filter(v=>v.date===TODAY && v.real).length; }
-
-async function fetchStormglass(lat,lon){
-  if(countTodayRequests()>=9){ return null; }
-  const now = new Date();
-  const end = new Date(now.getTime()+24*3600*1000);
-  const url = `https://api.stormglass.io/v2/weather/point?lat=${lat}&lng=${lon}&params=waveHeight,wavePeriod,waveDirection,windSpeed,windDirection&start=${now.toISOString()}&end=${end.toISOString()}`;
-  const r = await fetch(url,{headers:{'Authorization':SG_KEY}});
-  if(!r.ok) return null;
-  return await r.json();
-}
-
-function parseStormglass(data){
-  if(!data||!data.hours||!data.hours.length) return null;
-  const h = data.hours[0];
-  const pick = (obj) => { if(!obj) return null; const src=['sg','noaa','meteo','dwd']; for(const s of src){ if(obj[s]!=null) return obj[s]; } return null; };
-  const wh = pick(h.waveHeight);
-  const wp = pick(h.wavePeriod);
-  const wd = pick(h.waveDirection);
-  const ws = pick(h.windSpeed);
-  const wdir = pick(h.windDirection);
-  return { waveH: wh ? Math.round(wh*10)/10 : null, period: wp ? Math.round(wp) : null, swellDir: wd ? degToDir(wd) : null, windSpd: ws ? Math.round(ws*3.6) : null, windDir: wdir ? degToDir(wdir) : null };
-}
+function setCache(c){ try{ localStorage.setItem(CACHE_KEY,JSON.stringify(c)); }catch(e){} }
+function getCached(id){ var c=getCache(); return (c[id] && c[id].date===TODAY) ? c[id].data : null; }
+function saveCache(id,data){ var c=getCache(); c[id]={date:TODAY,data:data}; setCache(c); }
+function countReqs(){ var c=getCache(); return Object.values(c).filter(function(v){ return v.date===TODAY && v.data && v.data.real; }).length; }
 
 function degToDir(d){
-  const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+  var dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
   return dirs[Math.round(d/22.5)%16];
 }
 
-function isOffshore(windDir,spotId){
-  const offshoreMap={
-    mazagon:['N','NNE','NE'],matalascanas:['N','NNE','NE'],
-    palmar:['E','ENE','NE'],conil:['E','ENE','NE'],bolonia:['E','ENE'],tarifa:['E','ENE'],
-    amado:['N','NNE','NE'],odeceixe:['N','NNE'],arrifana:['N','NNE'],sagres:['N','NNE','NE'],
-    zambujeira:['N','NNE','NE'],malhao:['N','NNE','NE'],
-    peniche:['E','ENE','NE'],ericeira:['E','ENE','NE'],nazare:['E','ENE'],
-    achakar:['NE','ENE','E'],asilah:['NE','ENE','E'],moulay:['NE','ENE'],mehdia:['NE','ENE'],
-    hashpoint:['NE','ENE','E'],anchor:['NE','ENE'],mysteries:['NE','ENE'],killers:['E','NE'],banana:['NE','ENE'],imsouane:['NE','N'],
-  };
-  const good = offshoreMap[spotId]||['NE','E'];
-  return good.includes(windDir);
+var OFFSHORE_MAP = {
+  mazagon:['N','NNE','NE'],matalascanas:['N','NNE','NE'],
+  palmar:['E','ENE','NE'],conil:['E','ENE','NE'],bolonia:['E','ENE'],tarifa:['E','ENE'],
+  amado:['N','NNE','NE'],odeceixe:['N','NNE'],arrifana:['N','NNE'],sagres:['N','NNE','NE'],
+  zambujeira:['N','NNE','NE'],malhao:['N','NNE','NE'],
+  peniche:['E','ENE','NE'],ericeira:['E','ENE','NE'],nazare:['E','ENE'],
+  achakar:['NE','ENE','E'],asilah:['NE','ENE','E'],moulay:['NE','ENE'],mehdia:['NE','ENE'],
+  hashpoint:['NE','ENE','E'],anchor:['NE','ENE'],mysteries:['NE','ENE'],killers:['E','NE'],banana:['NE','ENE'],imsouane:['NE','N']
+};
+
+function isOffshore(windDir, spotId){
+  var good = OFFSHORE_MAP[spotId] || ['NE','E'];
+  return good.indexOf(windDir) >= 0;
 }
 
-function calcScore(waveH, period, windSpd, offshore, spotId){
-  let s = 5;
-  if(waveH!=null){
-    if(waveH<0.4) s-=3;
-    else if(waveH<0.8) s-=1;
-    else if(waveH<=1.5) s+=2.5;
-    else if(waveH<=2.0) s+=2;
-    else if(waveH<=2.5) s+=0.5;
-    else s-=1.5;
+function calcScore(waveH, period, windSpd, offshore){
+  var s = 5;
+  if(waveH != null){
+    if(waveH < 0.4) s -= 3;
+    else if(waveH < 0.8) s -= 1;
+    else if(waveH <= 1.5) s += 2.5;
+    else if(waveH <= 2.0) s += 2;
+    else if(waveH <= 2.5) s += 0.5;
+    else s -= 1.5;
   }
-  if(period!=null){
-    if(period>=14) s+=1.5;
-    else if(period>=11) s+=1;
-    else if(period>=9) s+=0.5;
-    else s-=0.5;
+  if(period != null){
+    if(period >= 14) s += 1.5;
+    else if(period >= 11) s += 1;
+    else if(period >= 9) s += 0.5;
+    else s -= 0.5;
   }
-  if(windSpd!=null){
+  if(windSpd != null){
     if(offshore){
-      if(windSpd<=12) s+=2; else if(windSpd<=20) s+=1; else if(windSpd<=28) s+=0;
-      else s-=0.5;
+      if(windSpd <= 12) s += 2;
+      else if(windSpd <= 20) s += 1;
+      else if(windSpd > 28) s -= 0.5;
     } else {
-      if(windSpd<=8) s+=0.5; else if(windSpd<=15) s-=1; else if(windSpd<=22) s-=2; else s-=3;
+      if(windSpd <= 8) s += 0.5;
+      else if(windSpd <= 15) s -= 1;
+      else if(windSpd <= 22) s -= 2;
+      else s -= 3;
     }
   }
-  return Math.max(1,Math.min(10,Math.round(s*10)/10));
+  return Math.max(1, Math.min(10, Math.round(s * 10) / 10));
 }
 
 function scoreColor(s){ return s>=8?'var(--green)':s>=6?'var(--accent)':s>=4?'var(--yellow)':'var(--red)'; }
-function scoreTag(s){ return s>=8?'🔥 ÉPICO':s>=6?'✅ BUENO':s>=4?'⚠️ REGULAR':'❌ NO APTO'; }
+function scoreTag(s){ return s>=8?'EPICO':s>=6?'BUENO':s>=4?'REGULAR':'NO APTO'; }
 
-const MONTH_LABELS=['En','Fe','Ma','Ab','My','Jn','Jl','Ag','Se','Oc','No','Di'];
-function seasonBar(arr){ return arr.map((q,i)=>`<div class="month-pill m-${q}">${MONTH_LABELS[i]}</div>`).join(''); }
+var MONTHS = ['En','Fe','Ma','Ab','My','Jn','Jl','Ag','Se','Oc','No','Di'];
+function seasonBar(arr){
+  return arr.map(function(q,i){ return '<div class="month-pill m-'+q+'">'+MONTHS[i]+'</div>'; }).join('');
+}
 
-const SECTIONS=[
+function hashStr(str){ var h=0; for(var i=0;i<str.length;i++) h=(Math.imul(31,h)+str.charCodeAt(i))|0; return Math.abs(h); }
+function seededRng(seed){ var s=seed; return function(){ s=(s*1664525+1013904223)&0xffffffff; return (s>>>0)/4294967296; }; }
+
+var EXPO_MAP = {mazagon:.60,matalascanas:.55,palmar:.72,conil:.65,bolonia:.52,tarifa:.48,amado:.98,odeceixe:.90,arrifana:.88,sagres:.92,zambujeira:.95,malhao:.90,peniche:1.0,ericeira:1.0,nazare:.80,achakar:.62,asilah:.68,moulay:.82,mehdia:.78,hashpoint:.80,anchor:1.0,mysteries:.98,killers:.95,banana:.78,imsouane:.88};
+
+function seasonalFallback(id){
+  var r = seededRng(hashStr(id + TODAY));
+  var month = new Date().getMonth();
+  var seasonF = [.80,.78,.70,.58,.38,.18,.12,.20,.48,.75,.82,.80][month];
+  var expo = EXPO_MAP[id] || .75;
+  var waveH = Math.max(0.2, Math.round((0.4 + r()*2.8)*seasonF*expo*10)/10);
+  var period = Math.round(7 + r()*9);
+  var windSpd = Math.round(5 + r()*28);
+  var dirs = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SW','W','NW','NNW','WNW'];
+  var windDir = dirs[Math.floor(r()*dirs.length)];
+  var sdirs = ['NW','NNW','W','WNW','N'];
+  var swellDir = sdirs[Math.floor(r()*sdirs.length)];
+  var offshore = isOffshore(windDir, id);
+  return {waveH:waveH, period:period, windSpd:windSpd, windDir:windDir, swellDir:swellDir, offshore:offshore, real:false};
+}
+
+async function fetchSG(lat, lon){
+  if(countReqs() >= 9) return null;
+  var now = new Date();
+  var end = new Date(now.getTime() + 24*3600*1000);
+  var url = 'https://api.stormglass.io/v2/weather/point?lat='+lat+'&lng='+lon+'&params=waveHeight,wavePeriod,waveDirection,windSpeed,windDirection&start='+now.toISOString()+'&end='+end.toISOString();
+  try {
+    var r = await fetch(url, {headers:{'Authorization': SG_KEY}});
+    if(!r.ok) return null;
+    return await r.json();
+  } catch(e) { return null; }
+}
+
+function parseSG(data){
+  if(!data || !data.hours || !data.hours.length) return null;
+  var h = data.hours[0];
+  function pick(obj){ if(!obj) return null; var srcs=['sg','noaa','meteo','dwd']; for(var i=0;i<srcs.length;i++){ if(obj[srcs[i]]!=null) return obj[srcs[i]]; } return null; }
+  var wh = pick(h.waveHeight);
+  var wp = pick(h.wavePeriod);
+  var wd = pick(h.waveDirection);
+  var ws = pick(h.windSpeed);
+  var wdir = pick(h.windDirection);
+  return {
+    waveH: wh != null ? Math.round(wh*10)/10 : null,
+    period: wp != null ? Math.round(wp) : null,
+    swellDir: wd != null ? degToDir(wd) : '—',
+    windSpd: ws != null ? Math.round(ws*3.6) : null,
+    windDir: wdir != null ? degToDir(wdir) : '—',
+    real: true
+  };
+}
+
+var SECTIONS = [
   {id:'huelva',flag:'🇪🇸',title:'HUELVA',meta:'Andalucía · España',travel:'🚗 1–1.5h',spots:[
-    {id:'mazagon',emoji:'🌅',name:'Mazagón',type:'Beach break · Arena',level:'lv-all',levelTxt:'Todos',dist:'1.5h · 100km',lat:37.13,lon:-6.82,season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · >10s'},{k:'Viento',v:'N o NE offshore · <20 km/h'},{k:'Marea',v:'Media–baja'},{k:'Fondo',v:'Arena · seguro todos niveles'}],desc:'El spot más cercano de Huelva. Funciona bien con mar de fondo SW y viento del norte terral. En Windguru busca swell SW u W entre 0.8 y 1.5m con periodo >10s. Si el viento marca N o NE y no supera 20 km/h, condiciones limpias.',links:[{n:'Windguru',url:'https://www.windguru.cz/39598'},{n:'Windy',url:'https://www.windy.com/37.130/-6.820/waves'}]},
-    {id:'matalascanas',emoji:'🏖️',name:'Matalascañas',type:'Beach break · Playa larga',level:'lv-all',levelTxt:'Todos',dist:'1.5h · 105km',lat:37.01,lon:-6.56,season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','ok','ok'],conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'N o NE terral offshore'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Arena · ideal iniciación'}],desc:'Misma franja costera que Mazagón, más larga y algo más expuesta. Usa la previsión de Mazagón en Windguru — condiciones prácticamente idénticas.',links:[{n:'Windguru',url:'https://www.windguru.cz/39598'},{n:'Windy',url:'https://www.windy.com/37.010/-6.560/waves'}]},
+    {id:'mazagon',emoji:'🌅',name:'Mazagón',type:'Beach break · Fondo arena',level:'lv-all',levelTxt:'Todos',dist:'1.5h · 100km',lat:37.13,lon:-6.82,
+     season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · >10s'},{k:'Viento',v:'N o NE offshore · <20 km/h'},{k:'Marea',v:'Media–baja · mejor'},{k:'Fondo',v:'Arena · seguro todos niveles'}],
+     desc:'El spot más cercano de Huelva. Funciona bien con mar de fondo SW y viento del norte terral. En Windguru busca swell SW u W entre 0.8 y 1.5m con periodo >10s. Si el viento marca N o NE y no supera 20 km/h, condiciones limpias.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/39598'},{n:'Windy',url:'https://www.windy.com/37.130/-6.820/waves'}]},
+    {id:'matalascanas',emoji:'🏖️',name:'Matalascañas',type:'Beach break · Playa larga',level:'lv-all',levelTxt:'Todos',dist:'1.5h · 105km',lat:37.01,lon:-6.56,
+     season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','ok','ok'],
+     conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'N o NE terral'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Arena · ideal iniciación'}],
+     desc:'Misma franja que Mazagón, más larga y algo más expuesta. Usa la previsión de Mazagón en Windguru — condiciones prácticamente idénticas.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/39598'},{n:'Windy',url:'https://www.windy.com/37.010/-6.560/waves'}]},
   ]},
   {id:'cadiz',flag:'🇪🇸',title:'CÁDIZ',meta:'Andalucía · España',travel:'🚗 2–2.5h',spots:[
-    {id:'palmar',emoji:'🏄',name:'El Palmar',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'2h · 150km',lat:36.40,lon:-6.15,season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · 13–18s'},{k:'Viento',v:'Levante (E) offshore'},{k:'Marea',v:'Independiente de marea'},{k:'Fondo',v:'Arena · apto todos niveles'}],desc:'El más consistente de Cádiz. En Windguru: el levante (E) es el viento offshore perfecto. Swell SW u W con periodo >12s y viento E suave = sesión garantizada.',links:[{n:'Windguru',url:'https://www.windguru.cz/268918'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/El-Palmar-Cadiz/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.400/-6.150/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/el-palmar/584204204e65fad6a77097c5'}]},
-    {id:'conil',emoji:'🌊',name:'Conil de la Frontera',type:'Beach break · Lefts y rights',level:'lv-all',levelTxt:'Todos',dist:'2h · 155km',lat:36.27,lon:-6.09,season:['ok','ok','bad','bad','bad','bad','bad','bad','bad','great','ok','ok'],conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >10s'},{k:'Viento',v:'Levante (E) offshore · <18 km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · varios picos'}],desc:'Menos consistente que El Palmar pero más tranquilo. Si El Palmar está saturado, Conil puede tener mejores picos. Mismas condiciones de referencia en Windguru.',links:[{n:'Windguru',url:'https://www.windguru.cz/48766'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Conil-de-la-Frontera/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.270/-6.090/waves'}]},
-    {id:'bolonia',emoji:'🏛️',name:'Playa de Bolonia',type:'Beach break · Protegida del levante',level:'lv-all',levelTxt:'Principiante/Intermedio',dist:'2.5h · 185km',lat:36.08,lon:-5.78,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'E o SE · protegida del levante fuerte'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · curva protegida'}],desc:'Cuando Tarifa está destrozada por el viento, Bolonia puede estar limpia. Necesita swell del SW u W para funcionar. La curva la protege parcialmente del levante.',links:[{n:'Windguru',url:'https://www.windguru.cz/48769'},{n:'Windy',url:'https://www.windy.com/36.080/-5.780/waves'}]},
-    {id:'tarifa',emoji:'💨',name:'Tarifa',type:'Beach break · Muy ventoso',level:'lv-adv',levelTxt:'Avanzado',dist:'2.5h · 190km',lat:36.01,lon:-5.60,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],conditions:[{k:'Swell',v:'SW–W · 1–2m · >11s'},{k:'Viento',v:'Levante suave <15km/h (muy raro)'},{k:'Marea',v:'Media · corrientes fuertes'},{k:'Fondo',v:'Arena · corrientes del estrecho'}],desc:'El punto más ventoso de Europa. Solo funciona los raros días de calma. En Windguru: si ves viento <10km/h con swell SW 1m+ y periodo >10s, es uno de los pocos días buenos. Mejor para kite/windsurf.',links:[{n:'Windguru',url:'https://www.windguru.cz/43'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Tarifa/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.010/-5.600/waves'}]},
+    {id:'palmar',emoji:'🏄',name:'El Palmar',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'2h · 150km',lat:36.40,lon:-6.15,
+     season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · 13–18s'},{k:'Viento',v:'Levante (E) offshore'},{k:'Marea',v:'Independiente'},{k:'Fondo',v:'Arena · apto todos niveles'}],
+     desc:'El más consistente de Cádiz. En Windguru: el levante (E) es el viento offshore perfecto. Swell SW u W con periodo >12s y viento E suave = sesión garantizada. Evita cuando el viento es del SW fuerte.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/268918'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/El-Palmar-Cadiz/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.400/-6.150/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/el-palmar/584204204e65fad6a77097c5'}]},
+    {id:'conil',emoji:'🌊',name:'Conil de la Frontera',type:'Beach break · Lefts y rights',level:'lv-all',levelTxt:'Todos',dist:'2h · 155km',lat:36.27,lon:-6.09,
+     season:['ok','ok','bad','bad','bad','bad','bad','bad','bad','great','ok','ok'],
+     conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >10s'},{k:'Viento',v:'Levante (E) offshore · <18 km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · varios picos'}],
+     desc:'Menos consistente que El Palmar pero más tranquilo. Si El Palmar está saturado, Conil puede sorprender. Mismas condiciones de referencia en Windguru.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/48766'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Conil-de-la-Frontera/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.270/-6.090/waves'}]},
+    {id:'bolonia',emoji:'🏛️',name:'Playa de Bolonia',type:'Beach break · Protegida del levante',level:'lv-all',levelTxt:'Principiante/Intermedio',dist:'2.5h · 185km',lat:36.08,lon:-5.78,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],
+     conditions:[{k:'Swell',v:'SW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'E o SE · protegida del levante fuerte'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · curva protegida'}],
+     desc:'Cuando Tarifa está destrozada por el viento, Bolonia puede estar limpia. La curva la protege parcialmente del levante. Necesita swell SW u W para funcionar.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/48769'},{n:'Windy',url:'https://www.windy.com/36.080/-5.780/waves'}]},
+    {id:'tarifa',emoji:'💨',name:'Tarifa',type:'Beach break · Muy ventoso',level:'lv-adv',levelTxt:'Avanzado',dist:'2.5h · 190km',lat:36.01,lon:-5.60,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],
+     conditions:[{k:'Swell',v:'SW–W · 1–2m · >11s'},{k:'Viento',v:'Levante suave <15km/h (muy raro)'},{k:'Marea',v:'Media · corrientes fuertes'},{k:'Fondo',v:'Arena · corrientes del estrecho'}],
+     desc:'El punto más ventoso de Europa. Solo funciona los raros días de calma. Si ves viento <10km/h con swell SW 1m+ en Windguru, es uno de los pocos días buenos. Mejor para kite/windsurf.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/43'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Tarifa/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.010/-5.600/waves'}]},
   ]},
   {id:'algarve',flag:'🇵🇹',title:'ALGARVE OCCIDENTAL',meta:'Costa Vicentina · Portugal',travel:'🚗 2.5–3h',spots:[
-    {id:'amado',emoji:'🌊',name:'Praia do Amado',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Intermedio',dist:'2.5h · 195km',lat:37.37,lon:-8.90,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2m · >10s'},{k:'Viento',v:'N o NE offshore · <20km/h'},{k:'Marea',v:'Media · independiente'},{k:'Fondo',v:'Arena · Parque Natural'}],desc:'El mejor beach break del Algarve para nivel intermedio. Swell NW–W 1-2m con periodo >10s y viento N o NE es la combinación perfecta. Por encima de 2.5m se pone exigente.',links:[{n:'Windguru',url:'https://www.windguru.cz/501158'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Praia-do-Amado/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.370/-8.900/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/praia-do-amado/584204204e65fad6a7709e4a'}]},
-    {id:'odeceixe',emoji:'🏖️',name:'Odeceixe',type:'Beach break · Encajonada · Protegida',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'2.5h · 200km',lat:37.44,lon:-8.82,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 0.8–1.8m · >9s'},{k:'Viento',v:'N o NE · protegida del viento'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · acantilados protegen'}],desc:'Cuando Amado está destrozado por el viento, Odeceixe puede estar perfecta. Los acantilados la protegen. Olas más limpias y ordenadas que spots más expuestos.',links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Praia-de-Odeceixe/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.440/-8.820/waves'}]},
-    {id:'arrifana',emoji:'🗿',name:'Arrifana',type:'Reef + Beach · Más técnico',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'2.5h · 205km',lat:37.30,lon:-8.87,season:['ok','ok','ok','bad','bad','bad','bad','bad','bad','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2m · >11s'},{k:'Viento',v:'N o NE offshore'},{k:'Marea',v:'Media · bajamar peligrosa (rocas)'},{k:'Fondo',v:'Roca + arena · consulta mareas'}],desc:'Spot espectacular en bahía con acantilados. Ojo con la marea baja — el fondo de roca queda expuesto. Swell NW 1–2m con periodo >11s y viento N es ideal.',links:[{n:'Windguru',url:'https://www.windguru.cz/191254'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Arrifana/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.300/-8.870/waves'}]},
-    {id:'sagres',emoji:'🧭',name:'Sagres / Tonel',type:'Beach break · Muy expuesto',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'2.5h · 215km',lat:36.99,lon:-8.94,season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–SW · 1–2.5m · >10s'},{k:'Viento',v:'N o NE offshore en Tonel'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · muy expuesto al océano'}],desc:'Plan B del Algarve: cuando el resto está plano, aquí hay ola. Captura swells de varias direcciones. Cualquier swell NW, W o SW superior a 1m con periodo >10s, Sagres funcionará.',links:[{n:'Windguru',url:'https://www.windguru.cz/32'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Sagres/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.990/-8.940/waves'}]},
+    {id:'amado',emoji:'🌊',name:'Praia do Amado',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Intermedio',dist:'2.5h · 195km',lat:37.37,lon:-8.90,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2m · >10s'},{k:'Viento',v:'N o NE offshore · <20km/h'},{k:'Marea',v:'Media · independiente'},{k:'Fondo',v:'Arena · Parque Natural'}],
+     desc:'El mejor beach break del Algarve para nivel intermedio. NW–W 1-2m con periodo >10s y viento N o NE es la combinación perfecta. Por encima de 2.5m se pone exigente.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/501158'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Praia-do-Amado/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.370/-8.900/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/praia-do-amado/584204204e65fad6a7709e4a'}]},
+    {id:'odeceixe',emoji:'🏖️',name:'Odeceixe',type:'Beach break · Encajonada · Protegida',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'2.5h · 200km',lat:37.44,lon:-8.82,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 0.8–1.8m · >9s'},{k:'Viento',v:'N o NE · protegida del viento'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · acantilados protegen'}],
+     desc:'Cuando Amado está destrozado por el viento, Odeceixe puede estar perfecta. Los acantilados la protegen. Olas más limpias y ordenadas que spots más expuestos.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Praia-de-Odeceixe/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.440/-8.820/waves'}]},
+    {id:'arrifana',emoji:'🗿',name:'Arrifana',type:'Reef + Beach · Más técnico',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'2.5h · 205km',lat:37.30,lon:-8.87,
+     season:['ok','ok','ok','bad','bad','bad','bad','bad','bad','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2m · >11s'},{k:'Viento',v:'N o NE offshore'},{k:'Marea',v:'Media · bajamar peligrosa (rocas)'},{k:'Fondo',v:'Roca + arena · consulta mareas'}],
+     desc:'Spot espectacular en bahía con acantilados. Ojo con marea baja — el fondo de roca queda expuesto. NW 1–2m con periodo >11s y viento N es ideal.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/191254'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Arrifana/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.300/-8.870/waves'}]},
+    {id:'sagres',emoji:'🧭',name:'Sagres / Tonel',type:'Beach break · Muy expuesto',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'2.5h · 215km',lat:36.99,lon:-8.94,
+     season:['ok','ok','ok','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–SW · 1–2.5m · >10s'},{k:'Viento',v:'N o NE offshore'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · muy expuesto'}],
+     desc:'Plan B del Algarve: cuando el resto está plano, aquí hay ola. Captura swells de varias direcciones. Cualquier swell NW, W o SW superior a 1m con periodo >10s, Sagres funcionará.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/32'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Sagres/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/36.990/-8.940/waves'}]},
   ]},
   {id:'vicentina',flag:'🇵🇹',title:'COSTA VICENTINA & ALENTEJO',meta:'Parque Natural · Portugal',travel:'🚗 3–4h',spots:[
-    {id:'zambujeira',emoji:'🌿',name:'Zambujeira do Mar',type:'Beach break · Parque Natural',level:'lv-int',levelTxt:'Intermedio',dist:'3h · 230km',lat:37.52,lon:-8.79,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2m · >11s'},{k:'Viento',v:'N o NE offshore · <20km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · acantilados protegen algo'}],desc:'Una de las playas más espectaculares del suroeste ibérico, dentro del Parque Natural. Mucho menos masificada que el Algarve. Merece el viaje cuando las condiciones son buenas.',links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Zambujeira-do-Mar/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.520/-8.790/waves'}]},
-    {id:'malhao',emoji:'🏜️',name:'Praia do Malhão',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Intermedio',dist:'3.5h · 260km',lat:37.66,lon:-8.80,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1–2m · >10s'},{k:'Viento',v:'N o NE offshore'},{k:'Marea',v:'Media · consistente'},{k:'Fondo',v:'Arena · gran extensión'}],desc:'Playa abierta muy expuesta al Atlántico. Recibe swell de manera consistente en otoño e invierno. Muy poca gente comparado con el Algarve. Usa previsiones de Amado como referencia.',links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Windy',url:'https://www.windy.com/37.660/-8.800/waves'}]},
+    {id:'zambujeira',emoji:'🌿',name:'Zambujeira do Mar',type:'Beach break · Parque Natural',level:'lv-int',levelTxt:'Intermedio',dist:'3h · 230km',lat:37.52,lon:-8.79,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2m · >11s'},{k:'Viento',v:'N o NE offshore · <20km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · acantilados protegen algo'}],
+     desc:'Una de las playas más espectaculares del suroeste ibérico. Mucho menos masificada que el Algarve. Merece el viaje cuando las condiciones son buenas.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Zambujeira-do-Mar/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/37.520/-8.790/waves'}]},
+    {id:'malhao',emoji:'🏜️',name:'Praia do Malhão',type:'Beach break · Muy consistente',level:'lv-int',levelTxt:'Intermedio',dist:'3.5h · 260km',lat:37.66,lon:-8.80,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1–2m · >10s'},{k:'Viento',v:'N o NE offshore'},{k:'Marea',v:'Media · consistente'},{k:'Fondo',v:'Arena · gran extensión'}],
+     desc:'Playa muy expuesta al Atlántico. Muy poca gente comparado con el Algarve. Usa previsiones de Amado u Odeceixe como referencia — condiciones similares pero con más exposición.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/232507'},{n:'Windy',url:'https://www.windy.com/37.660/-8.800/waves'}]},
   ]},
   {id:'prata',flag:'🇵🇹',title:'COSTA DE PRATA',meta:'Peniche · Ericeira · Nazaré',travel:'🚗 3.5–5h',spots:[
-    {id:'peniche',emoji:'🇵🇹',name:'Peniche',type:'Beach + Reef · WSL · Súper consistente',level:'lv-int',levelTxt:'Intermedio–Avanzado',dist:'3.5h · 290km',lat:39.35,lon:-9.38,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >11s'},{k:'Viento',v:'E o NE offshore · <20km/h'},{k:'Marea',v:'Supertubos mejor en baja'},{k:'Fondo',v:'Arena (Baleal) · roca (Supertubos)'}],desc:'La meca del surf de Portugal, sede del Rip Curl Pro. Captura swell de casi cualquier dirección. NW 2m+ con periodo >14s = sesión épica. Supertubos mejor en marea baja. Baleal más apta para intermedios.',links:[{n:'Windguru',url:'https://www.windguru.cz/1528'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Peniche/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/39.350/-9.380/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/peniche/584204204e65fad6a7709e3a'}]},
-    {id:'ericeira',emoji:'🌀',name:'Ericeira',type:'Reef breaks · Reserva Mundial de Surf',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'3.5h · 300km',lat:38.96,lon:-9.41,season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >12s'},{k:'Viento',v:'E o NE offshore'},{k:'Marea',v:'Ribeira d'Ilhas mejor en media'},{k:'Fondo',v:'Roca · varios picos clase mundial'}],desc:'Primera Reserva Mundial de Surf de Europa. NW 1.5–2.5m con periodo >12s y viento E son condiciones de referencia. Ribeira d'Ilhas mejor en marea media. Coxos solo para avanzados.',links:[{n:'Windguru',url:'https://www.windguru.cz/9472'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Ericeira/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/38.960/-9.410/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/ericeira/584204204e65fad6a7709e38'}]},
-    {id:'nazare',emoji:'🔱',name:'Nazaré',type:'Beach · Canyon · Olas XXL',level:'lv-adv',levelTxt:'⚠️ Peligroso para intermedios',dist:'4.5h · 320km',lat:39.60,lon:-9.07,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],conditions:[{k:'Swell',v:'NW · >1.5m en Windguru = puede ser 5m+'},{k:'Viento',v:'E offshore'},{k:'Marea',v:'Media–alta · bajamar muy peligrosa'},{k:'Fondo',v:'Arena · cañón amplifica el swell x3'}],desc:'⚠️ El cañón submarino amplifica el swell hasta 3 veces. Lo que en Windguru aparece como 2m aquí puede ser 5–6m. Para intermedios solo apta con swell muy pequeño (<1m) en marea media-alta.',links:[{n:'Windguru',url:'https://www.windguru.cz/75856'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Nazare/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/39.600/-9.070/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/nazare/584204204e65fad6a7709e3b'}]},
+    {id:'peniche',emoji:'🇵🇹',name:'Peniche',type:'Beach + Reef · WSL · Súper consistente',level:'lv-int',levelTxt:'Intermedio–Avanzado',dist:'3.5h · 290km',lat:39.35,lon:-9.38,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >11s'},{k:'Viento',v:'E o NE offshore · <20km/h'},{k:'Marea',v:'Supertubos mejor en baja'},{k:'Fondo',v:'Arena (Baleal) · roca (Supertubos)'}],
+     desc:'La meca del surf de Portugal, sede del Rip Curl Pro. NW 2m+ con periodo >14s = sesión épica. Supertubos mejor en marea baja. Baleal más apta para intermedios.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/1528'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Peniche/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/39.350/-9.380/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/peniche/584204204e65fad6a7709e3a'}]},
+    {id:'ericeira',emoji:'🌀',name:'Ericeira',type:'Reef breaks · Reserva Mundial de Surf',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'3.5h · 300km',lat:38.96,lon:-9.41,
+     season:['ok','ok','ok','ok','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >12s'},{k:'Viento',v:'E o NE offshore'},{k:'Marea',v:'Ribeira d\'Ilhas mejor en media'},{k:'Fondo',v:'Roca · varios picos clase mundial'}],
+     desc:'Primera Reserva Mundial de Surf de Europa. NW 1.5–2.5m con periodo >12s y viento E son condiciones de referencia. Coxos solo para avanzados. Cave y Pedra Branca más accesibles para intermedios.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/9472'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Ericeira/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/38.960/-9.410/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/ericeira/584204204e65fad6a7709e38'}]},
+    {id:'nazare',emoji:'🔱',name:'Nazaré',type:'Beach · Canyon · Olas XXL',level:'lv-adv',levelTxt:'Avanzado — peligroso para intermedios',dist:'4.5h · 320km',lat:39.60,lon:-9.07,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','ok','ok','bad'],
+     conditions:[{k:'Swell',v:'NW · >1.5m en Windguru puede ser 5m+'},{k:'Viento',v:'E offshore'},{k:'Marea',v:'Media–alta · bajamar peligrosa'},{k:'Fondo',v:'Arena · cañón amplifica swell x3'}],
+     desc:'El cañón submarino amplifica el swell hasta 3 veces. Lo que en Windguru aparece como 2m aquí puede ser 5–6m. Para intermedios solo apta con swell muy pequeño en marea media-alta.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/75856'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Nazare/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/39.600/-9.070/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/nazare/584204204e65fad6a7709e3b'}]},
   ]},
   {id:'marruecos-norte',flag:'🇲🇦',title:'MARRUECOS NORTE',meta:'Ferry Tarifa–Tánger 35min + coche',travel:'⛴️ 3–5h',spots:[
-    {id:'achakar',emoji:'🏄',name:'Achakar — Tánger',type:'Beach break · Fondo arena',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'3h total',lat:35.78,lon:-5.92,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','ok','bad'],conditions:[{k:'Swell',v:'NW · 1–1.8m · >10s'},{k:'Viento',v:'NE offshore suave · <15km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · olas moderadas'}],desc:'El spot más accesible desde Tarifa. En Windguru: swell NW 1–1.8m y viento NE <15km/h = condiciones limpias. Evita cuando el viento viene del W o SW fuerte.',links:[{n:'Windguru',url:'https://www.windguru.cz/501307'},{n:'Windy',url:'https://www.windy.com/35.780/-5.920/waves'}]},
-    {id:'asilah',emoji:'🌊',name:'Plage d'Asilah',type:'Beach break · 40km de playa',level:'lv-all',levelTxt:'Todos',dist:'3.5h total',lat:35.46,lon:-6.03,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','ok','bad'],conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · 10–14s'},{k:'Viento',v:'E o NE offshore suave'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Arena · 40km de arenal'}],desc:'Con 0.8m y periodo largo ya hay ola surfable. Si el viento supera 20km/h desde el W, el mar se pone choppy. El pueblo (medina azul y blanca) es visita imprescindible.',links:[{n:'Windguru',url:'https://www.windguru.cz/49283'},{n:'Windy',url:'https://www.windy.com/35.460/-6.030/waves'}]},
-    {id:'moulay',emoji:'🌀',name:'Moulay Bousselham',type:'Beach break · Laguna · Consistente',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'4h total',lat:34.87,lon:-6.30,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1.5–2.5m · >12s'},{k:'Viento',v:'NE offshore · <20km/h'},{k:'Marea',v:'Media · corrientes en bajamar'},{k:'Fondo',v:'Arena · vigilar corrientes'}],desc:'Muy consistente en otoño-invierno. Corrientes fuertes — entra siempre en marea media. No recomendable en bajamar. Con swell >2m y periodo >14s puede ponerse grande y técnico.',links:[{n:'Windguru',url:'https://www.windguru.cz/49284'},{n:'Windy',url:'https://www.windy.com/34.870/-6.300/waves'}]},
-    {id:'mehdia',emoji:'🏖️',name:'Plage de Mehdia — Kenitra',type:'Beach + Point break · Consistente',level:'lv-all',levelTxt:'Todos',dist:'4.5h total',lat:34.26,lon:-6.68,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1–2m · 10–14s'},{k:'Viento',v:'NE offshore'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · varios picos'}],desc:'Moulay Smail (pico principal) es una derecha consistente casi todo el año. Con NW 1m+ y periodo >10s ya hay ola. Menos swell necesario que Moulay Bousselham.',links:[{n:'Windguru',url:'https://www.windguru.cz/49285'},{n:'Windy',url:'https://www.windy.com/34.260/-6.680/waves'}]},
+    {id:'achakar',emoji:'🏄',name:'Achakar — Tánger',type:'Beach break · Fondo arena',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'3h total',lat:35.78,lon:-5.92,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','ok','bad'],
+     conditions:[{k:'Swell',v:'NW · 1–1.8m · >10s'},{k:'Viento',v:'NE offshore suave · <15km/h'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · olas moderadas'}],
+     desc:'El spot más accesible desde Tarifa. Swell NW 1–1.8m y viento NE menor de 15km/h son condiciones ideales. Evita cuando el viento viene del W o SW fuerte.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/501307'},{n:'Windy',url:'https://www.windy.com/35.780/-5.920/waves'}]},
+    {id:'asilah',emoji:'🌊',name:'Plage d\'Asilah',type:'Beach break · 40km de playa',level:'lv-all',levelTxt:'Todos',dist:'3.5h total',lat:35.46,lon:-6.03,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','ok','bad'],
+     conditions:[{k:'Swell',v:'SW–NW · 0.8–1.5m · 10–14s'},{k:'Viento',v:'E o NE offshore suave'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Arena · 40km de arenal'}],
+     desc:'Con 0.8m y periodo largo ya hay ola surfable. Si el viento supera 20km/h desde el W el mar se pone choppy. El pueblo de Asilah es visita imprescindible.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/49283'},{n:'Windy',url:'https://www.windy.com/35.460/-6.030/waves'}]},
+    {id:'moulay',emoji:'🌀',name:'Moulay Bousselham',type:'Beach break · Laguna · Consistente',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'4h total',lat:34.87,lon:-6.30,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1.5–2.5m · >12s'},{k:'Viento',v:'NE offshore · <20km/h'},{k:'Marea',v:'Media · corrientes en bajamar'},{k:'Fondo',v:'Arena · vigilar corrientes'}],
+     desc:'Muy consistente en otoño-invierno. Corrientes fuertes — entra siempre en marea media. Con swell mayor de 2m y periodo mayor de 14s puede ponerse grande y técnico.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/49284'},{n:'Windy',url:'https://www.windy.com/34.870/-6.300/waves'}]},
+    {id:'mehdia',emoji:'🏖️',name:'Plage de Mehdia',type:'Beach + Point break · Consistente',level:'lv-all',levelTxt:'Todos',dist:'4.5h total',lat:34.26,lon:-6.68,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1–2m · 10–14s'},{k:'Viento',v:'NE offshore'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Arena · varios picos'}],
+     desc:'Moulay Smail (pico principal) es una derecha consistente casi todo el año. Con NW 1m+ y periodo mayor de 10s ya hay ola. Menos swell necesario que Moulay Bousselham.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/49285'},{n:'Windy',url:'https://www.windy.com/34.260/-6.680/waves'}]},
   ]},
-  {id:'marruecos-sur',flag:'✈️',title:'MARRUECOS SUR — AGADIR/TAGHAZOUT',meta:'Vuelo SVQ–Agadir ~1h20 · coche desde aeropuerto',travel:'✈️ Vuelo + coche',spots:[
-    {id:'hashpoint',emoji:'🏄',name:'Hash Point',type:'Point break · Accesible · En el pueblo',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'20min del aeropuerto',lat:30.54,lon:-9.71,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1–2m · >10s'},{k:'Viento',v:'NE offshore · <15km/h'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Mixto arena/roca · ola suave'}],desc:'El más accesible de Taghazout. Muy concurrido cuando hay condiciones. NW 1–2m con viento NE <15km/h = condiciones ideales. Si supera 2m, Banana Point es más cómodo para intermedios.',links:[{n:'Windguru',url:'https://www.windguru.cz/549853'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Hash-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.540/-9.710/waves'}]},
-    {id:'anchor',emoji:'⚓',name:'Anchor Point',type:'Point break derecha · Clase mundial',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'20min del aeropuerto',lat:30.57,lon:-9.72,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1.5–3m · >12s'},{k:'Viento',v:'NE offshore · <20km/h'},{k:'Marea',v:'Cualquier menos alta plena'},{k:'Fondo',v:'Roca/arena · take off empinado'}],desc:'El más icónico de Marruecos. NW 1.5m+ con periodo >12s y viento NE. Con periodo >14s puede romper hasta 300m seguidos. Por encima de 3m solo para avanzados.',links:[{n:'Windguru',url:'https://www.windguru.cz/409927'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Anchor-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.570/-9.720/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/anchor-point/5842041f4e65fad6a77097bb'}]},
-    {id:'mysteries',emoji:'🌀',name:'Mysteries',type:'Point break · Más asequible que Anchor',level:'lv-int',levelTxt:'Intermedio',dist:'20min del aeropuerto',lat:30.57,lon:-9.72,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1–2m · >11s'},{k:'Viento',v:'NE offshore'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Roca · más accesible que Anchor'}],desc:'La alternativa ideal a Anchor Point para intermedios. NW 1–1.8m con periodo 11–14s y viento NE es el momento perfecto. Por encima de 2m empieza a cerrar.',links:[{n:'Windguru',url:'https://www.windguru.cz/409927'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Mysteries/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.570/-9.720/waves'}]},
-    {id:'killers',emoji:'🔱',name:'Killer Point',type:'Point break · Potente y rápido',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'25min del aeropuerto',lat:30.53,lon:-9.70,season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],conditions:[{k:'Swell',v:'NW · 1.5–2.5m · >12s'},{k:'Viento',v:'E o NE offshore · <20km/h'},{k:'Marea',v:'Baja–media · alta requiere mucha remada'},{k:'Fondo',v:'Roca · más potente que Anchor'}],desc:'Más potente que Anchor. E <20km/h con NW +1.5m y periodo >12s. En marea alta cuesta llegar al pico — crucial revisar la tabla de mareas antes.',links:[{n:'Windguru',url:'https://www.windguru.cz/549853'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Killer-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.530/-9.700/waves'}]},
-    {id:'banana',emoji:'🍌',name:'Banana Point / Panorama Beach',type:'Point suave + Beach · Muy apto',level:'lv-all',levelTxt:'Todos los niveles',dist:'25min del aeropuerto',lat:30.50,lon:-9.69,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'NE offshore suave'},{k:'Marea',v:'Alta (más suave) o media'},{k:'Fondo',v:'Arena · ola larga y suave'}],desc:'El más apto para intermedios de toda la zona. Con 0.8m y periodo >9s ya hay ola larga y divertida. El plan cuando Anchor está demasiado grande o técnico.',links:[{n:'Windguru',url:'https://www.windguru.cz/49307'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Panorama-Beach/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.500/-9.690/waves'}]},
-    {id:'imsouane',emoji:'🏛️',name:'Imsouane — Cathedral',type:'Point · La ola más larga de Marruecos',level:'lv-all',levelTxt:'Todos los niveles',dist:'1.5h del aeropuerto',lat:30.85,lon:-9.82,season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >12s'},{k:'Viento',v:'NE o N · bahía muy protegida'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · ola larguísima en bahía'}],desc:'La ola más larga de Marruecos. La bahía protege incluso con viento onshore moderado. Swell NW >1m con periodo >12s y viento NE = ola perfecta para practicar maniobras. Merece el desvío.',links:[{n:'Windguru',url:'https://www.windguru.cz/43283'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Imsouane/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.850/-9.820/waves'}]},
+  {id:'marruecos-sur',flag:'✈️',title:'MARRUECOS SUR — AGADIR / TAGHAZOUT',meta:'Vuelo SVQ–Agadir ~1h20 · coche desde aeropuerto',travel:'✈️ Vuelo + coche',spots:[
+    {id:'hashpoint',emoji:'🏄',name:'Hash Point',type:'Point break · Accesible · En el pueblo',level:'lv-int',levelTxt:'Principiante/Intermedio',dist:'20min del aeropuerto',lat:30.54,lon:-9.71,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1–2m · >10s'},{k:'Viento',v:'NE offshore · <15km/h'},{k:'Marea',v:'Cualquier marea'},{k:'Fondo',v:'Mixto arena/roca · ola suave'}],
+     desc:'El más accesible de Taghazout. NW 1–2m con viento NE menor de 15km/h son condiciones ideales. Muy concurrido cuando hay condiciones. Llega temprano.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/549853'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Hash-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.540/-9.710/waves'}]},
+    {id:'anchor',emoji:'⚓',name:'Anchor Point',type:'Point break derecha · Clase mundial',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'20min del aeropuerto',lat:30.57,lon:-9.72,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1.5–3m · >12s'},{k:'Viento',v:'NE offshore · <20km/h'},{k:'Marea',v:'Cualquier menos alta plena'},{k:'Fondo',v:'Roca/arena · take off empinado'}],
+     desc:'El más icónico de Marruecos. NW 1.5m+ con periodo mayor de 12s y viento NE. Con periodo mayor de 14s puede romper hasta 300m seguidos. Por encima de 3m solo para avanzados.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/409927'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Anchor-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.570/-9.720/waves'},{n:'Surfline',url:'https://www.surfline.com/surf-report/anchor-point/5842041f4e65fad6a77097bb'}]},
+    {id:'mysteries',emoji:'🌀',name:'Mysteries',type:'Point break · Más asequible que Anchor',level:'lv-int',levelTxt:'Intermedio',dist:'20min del aeropuerto',lat:30.57,lon:-9.72,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1–2m · >11s'},{k:'Viento',v:'NE offshore'},{k:'Marea',v:'Media'},{k:'Fondo',v:'Roca · más accesible que Anchor'}],
+     desc:'La alternativa ideal a Anchor Point para intermedios. NW 1–1.8m con periodo 11–14s y viento NE es el momento perfecto. Por encima de 2m empieza a cerrar.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/409927'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Mysteries/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.570/-9.720/waves'}]},
+    {id:'killers',emoji:'🔱',name:'Killer Point',type:'Point break · Potente y rápido',level:'lv-adv',levelTxt:'Intermedio–Avanzado',dist:'25min del aeropuerto',lat:30.53,lon:-9.70,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','bad','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW · 1.5–2.5m · >12s'},{k:'Viento',v:'E o NE offshore · <20km/h'},{k:'Marea',v:'Baja–media · alta requiere mucha remada'},{k:'Fondo',v:'Roca · más potente que Anchor'}],
+     desc:'Más potente que Anchor. E menor de 20km/h con NW +1.5m y periodo mayor de 12s. En marea alta cuesta llegar al pico — crucial revisar la tabla de mareas antes.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/549853'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Killer-Point/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.530/-9.700/waves'}]},
+    {id:'banana',emoji:'🍌',name:'Banana Point / Panorama Beach',type:'Point suave + Beach · Muy apto',level:'lv-all',levelTxt:'Todos los niveles',dist:'25min del aeropuerto',lat:30.50,lon:-9.69,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 0.8–1.5m · >9s'},{k:'Viento',v:'NE offshore suave'},{k:'Marea',v:'Alta (más suave) o media'},{k:'Fondo',v:'Arena · ola larga y suave'}],
+     desc:'El más apto para intermedios de toda la zona. Con 0.8m y periodo mayor de 9s ya hay ola larga y divertida. El plan cuando Anchor está demasiado grande o técnico.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/49307'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Panorama-Beach/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.500/-9.690/waves'}]},
+    {id:'imsouane',emoji:'🏛️',name:'Imsouane — Cathedral',type:'Point · La ola más larga de Marruecos',level:'lv-all',levelTxt:'Todos los niveles',dist:'1.5h del aeropuerto',lat:30.85,lon:-9.82,
+     season:['bad','bad','bad','bad','bad','bad','bad','bad','ok','great','great','ok'],
+     conditions:[{k:'Swell',v:'NW–W · 1–2.5m · >12s'},{k:'Viento',v:'NE o N · bahía muy protegida'},{k:'Marea',v:'Media–alta'},{k:'Fondo',v:'Arena · ola larguísima en bahía'}],
+     desc:'La ola más larga de Marruecos. La bahía protege incluso con viento onshore moderado. Swell NW mayor de 1m con periodo mayor de 12s y viento NE son condiciones perfectas para practicar maniobras.',
+     links:[{n:'Windguru',url:'https://www.windguru.cz/43283'},{n:'Surf-Forecast',url:'https://es.surf-forecast.com/breaks/Imsouane/forecasts/latest/six_day'},{n:'Windy',url:'https://www.windy.com/30.850/-9.820/waves'}]},
   ]},
 ];
 
 function render(){
-  const app=document.getElementById('app');
-  app.innerHTML='';
-  SECTIONS.forEach(sec=>{
-    const div=document.createElement('div');
-    div.className='section';
-    div.innerHTML=`
-      <div class="section-hdr" onclick="this.parentElement.classList.toggle('open')">
-        <div class="section-hdr-left">
-          <div class="section-flag">${sec.flag}</div>
-          <div><div class="section-title">${sec.title}</div><div class="section-meta">${sec.meta}</div></div>
-        </div>
-        <div class="section-right">
-          <div class="section-count">${sec.spots.length} spots</div>
-          <div class="section-travel">${sec.travel}</div>
-          <div class="section-arrow">▼</div>
-        </div>
-      </div>
-      <div class="section-body"><div class="spot-list" id="list-${sec.id}"></div></div>`;
+  var app = document.getElementById('app');
+  app.innerHTML = '';
+  SECTIONS.forEach(function(sec){
+    var div = document.createElement('div');
+    div.className = 'section';
+    var hdr = document.createElement('div');
+    hdr.className = 'section-hdr';
+    hdr.innerHTML = '<div class="section-hdr-left"><div class="section-flag">'+sec.flag+'</div><div><div class="section-title">'+sec.title+'</div><div class="section-meta">'+sec.meta+'</div></div></div><div class="section-right"><div class="section-count">'+sec.spots.length+' spots</div><div class="section-travel">'+sec.travel+'</div><div class="section-arrow">▼</div></div>';
+    hdr.addEventListener('click', function(){ div.classList.toggle('open'); });
+    div.appendChild(hdr);
+    var body = document.createElement('div');
+    body.className = 'section-body';
+    var list = document.createElement('div');
+    list.className = 'spot-list';
+    sec.spots.forEach(function(spot){ renderSpot(spot, list); });
+    body.appendChild(list);
+    div.appendChild(body);
     app.appendChild(div);
-    sec.spots.forEach(spot=>{ renderSpot(spot, 'list-'+sec.id); });
   });
 }
 
-function renderSpot(spot, listId){
-  const list=document.getElementById(listId);
-  const row=document.createElement('div');
-  row.className='spot-row';
-  row.id='row-'+spot.id;
-  row.innerHTML=`
-    <div class="spot-hdr" onclick="toggleSpot('${spot.id}',${spot.lat},${spot.lon})">
-      <div class="spot-hdr-left">
-        <div class="spot-emoji">${spot.emoji}</div>
-        <div><div class="spot-name">${spot.name}</div><div class="spot-type">${spot.type}</div></div>
-      </div>
-      <div class="spot-hdr-right">
-        <span class="level-pill ${spot.level}">${spot.levelTxt}</span>
-        <div class="mini-meter"><div class="mini-fill" id="fill-${spot.id}" style="width:50%"></div></div>
-        <div class="score-badge loading" id="score-${spot.id}" style="color:var(--muted)">···</div>
-        <div class="spot-dist">${spot.dist}</div>
-        <div class="spot-arrow">▼</div>
-      </div>
-    </div>
-    <div class="spot-detail" id="detail-${spot.id}"></div>`;
+function renderSpot(spot, list){
+  var row = document.createElement('div');
+  row.className = 'spot-row';
+  row.id = 'row-'+spot.id;
+  var hdr = document.createElement('div');
+  hdr.className = 'spot-hdr';
+  hdr.innerHTML = '<div class="spot-hdr-left"><div class="spot-emoji">'+spot.emoji+'</div><div><div class="spot-name">'+spot.name+'</div><div class="spot-type">'+spot.type+'</div></div></div><div class="spot-hdr-right"><span class="level-pill '+spot.level+'">'+spot.levelTxt+'</span><div class="mini-meter"><div class="mini-fill" id="fill-'+spot.id+'" style="width:50%"></div></div><div class="score-badge" id="score-'+spot.id+'" style="color:var(--muted)">···</div><div class="spot-dist">'+spot.dist+'</div><div class="spot-arrow">▼</div></div>';
+  var detail = document.createElement('div');
+  detail.className = 'spot-detail';
+  detail.id = 'detail-'+spot.id;
+  hdr.addEventListener('click', function(){ toggleSpot(spot, row, detail); });
+  row.appendChild(hdr);
+  row.appendChild(detail);
   list.appendChild(row);
 }
 
-async function toggleSpot(id, lat, lon){
-  const row=document.getElementById('row-'+id);
-  const wasOpen=row.classList.contains('open');
+async function toggleSpot(spot, row, detail){
+  var wasOpen = row.classList.contains('open');
   row.classList.toggle('open');
-  if(!wasOpen) await loadSpotData(id,lat,lon);
+  if(!wasOpen) await loadSpot(spot, detail);
 }
 
-async function loadSpotData(id,lat,lon){
-  const detail=document.getElementById('detail-'+id);
-  const spot=SECTIONS.flatMap(s=>s.spots).find(s=>s.id===id);
-
-  // Check cache
-  const cached=getCached(id);
-  if(cached){
-    renderSpotDetail(spot,cached,detail,true);
-    updateScoreBadge(id,cached);
-    return;
-  }
-
-  // Show loading
-  detail.innerHTML=`<div class="loading-bar"><div class="spinner"></div>Consultando Stormglass API... (${10-countTodayRequests()} peticiones disponibles hoy)</div>`;
-
-  let liveData=null;
-  try{ liveData=await fetchStormglass(lat,lon); }catch(e){}
-
-  let parsed=null;
-  if(liveData) parsed=parseStormglass(liveData);
-
-  if(parsed && parsed.waveH!==null){
-    parsed.real=true;
-    saveCache(id,parsed);
-    renderSpotDetail(spot,parsed,detail,false);
-    updateScoreBadge(id,parsed);
+async function loadSpot(spot, detail){
+  var cached = getCached(spot.id);
+  if(cached){ renderDetail(spot, cached, detail, true, false); updateBadge(spot.id, cached); return; }
+  detail.innerHTML = '<div class="loading-bar"><div class="spinner"></div>Consultando Stormglass API... ('+( 9 - countReqs())+' peticiones disponibles hoy)</div>';
+  var raw = await fetchSG(spot.lat, spot.lon);
+  var parsed = raw ? parseSG(raw) : null;
+  if(parsed && parsed.waveH !== null){
+    saveCache(spot.id, parsed);
+    renderDetail(spot, parsed, detail, false, false);
+    updateBadge(spot.id, parsed);
   } else {
-    // Fallback estacional
-    const fallback=seasonalFallback(id);
-    renderSpotDetail(spot,fallback,detail,false,true);
-    updateScoreBadge(id,fallback);
+    var fb = seasonalFallback(spot.id);
+    renderDetail(spot, fb, detail, false, true);
+    updateBadge(spot.id, fb);
   }
 }
 
-function seasonalFallback(id){
-  function h(s){let x=0;for(let c of s)x=(Math.imul(31,x)+c.charCodeAt(0))|0;return Math.abs(x);}
-  function r(s){let x=s;return()=>{x=(x*1664525+1013904223)&0xffffffff;return(x>>>0)/4294967296;};}
-  const rr=r(h(id+new Date().toDateString()));
-  const month=new Date().getMonth();
-  const season=[.80,.78,.70,.58,.38,.18,.12,.20,.48,.75,.82,.80][month];
-  const expo={mazagon:.60,matalascanas:.55,palmar:.72,conil:.65,bolonia:.52,tarifa:.48,amado:.98,odeceixe:.90,arrifana:.88,sagres:.92,zambujeira:.95,malhao:.90,peniche:1.0,ericeira:1.0,nazare:.80,achakar:.62,asilah:.68,moulay:.82,mehdia:.78,hashpoint:.80,anchor:1.0,mysteries:.98,killers:.95,banana:.78,imsouane:.88}[id]||.75;
-  const waveH=Math.max(0.2,Math.round((0.4+rr()*2.8)*season*expo*10)/10);
-  const period=Math.round(7+rr()*9);
-  const windSpd=Math.round(5+rr()*28);
-  const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SW','W','NW','NNW','WNW'];
-  const windDir=dirs[Math.floor(rr()*dirs.length)];
-  const sdirs=['NW','NNW','W','WNW','N'];
-  const swellDir=sdirs[Math.floor(rr()*sdirs.length)];
-  const offshore=isOffshore(windDir,id);
-  return{waveH,period,windSpd,windDir,swellDir,offshore,real:false};
+function updateBadge(id, data){
+  var off = data.offshore !== undefined ? data.offshore : isOffshore(data.windDir, id);
+  var sc = calcScore(data.waveH, data.period, data.windSpd, off);
+  var col = scoreColor(sc);
+  var badge = document.getElementById('score-'+id);
+  if(badge){ badge.textContent = sc; badge.style.color = col; }
+  var fill = document.getElementById('fill-'+id);
+  if(fill){ fill.style.width = (sc*10)+'%'; }
 }
 
-function updateScoreBadge(id,data){
-  const offshore=data.offshore!==undefined?data.offshore:isOffshore(data.windDir,id);
-  const sc=calcScore(data.waveH,data.period,data.windSpd,offshore,id);
-  const col=scoreColor(sc);
-  const badge=document.getElementById('score-'+id);
-  badge.textContent=sc;
-  badge.style.color=col;
-  badge.className='score-badge';
-  document.getElementById('fill-'+id).style.width=(sc*10)+'%';
-}
-
-function renderSpotDetail(spot,data,detail,cached,fallback=false){
-  const offshore=data.offshore!==undefined?data.offshore:isOffshore(data.windDir,spot.id);
-  const sc=calcScore(data.waveH,data.period,data.windSpd,offshore,spot.id);
-  const col=scoreColor(sc);
-  const linksHtml=spot.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener" class="ext-btn">↗ ${l.n}</a>`).join('');
-  const condsHtml=spot.conditions.map(c=>`<li><span class="cond-key">${c.k}</span>${c.v}</li>`).join('');
-  const bannerHtml = cached
-    ? `<div class="cached-banner">⚡ Datos en caché de hoy · Stormglass · actualizado esta sesión</div>`
+function renderDetail(spot, data, detail, cached, fallback){
+  var off = data.offshore !== undefined ? data.offshore : isOffshore(data.windDir, spot.id);
+  var sc = calcScore(data.waveH, data.period, data.windSpd, off);
+  var col = scoreColor(sc);
+  var banner = cached
+    ? '<div class="cached-banner">⚡ Datos en caché · Stormglass · consultado hoy</div>'
     : fallback
-    ? `<div class="cached-banner">📊 Estimación estacional · API sin peticiones disponibles hoy</div>`
-    : `<div class="real-data-banner">🛰️ Datos reales · Stormglass API · Ahora mismo</div>`;
-
-  detail.innerHTML=`
-    ${bannerHtml}
-    <div class="metrics-live">
-      <div class="metric-box"><div class="ml">Ola</div><div class="mv">${data.waveH}m</div><div class="ms">${data.period}s periodo</div></div>
-      <div class="metric-box"><div class="ml">Viento</div><div class="mv">${data.windSpd}<span style="font-size:12px">km/h</span></div><div class="ms">${data.windDir} · ${offshore?'✅ offshore':'⚠️ onshore'}</div></div>
-      <div class="metric-box"><div class="ml">Score</div><div class="mv" style="color:${col}">${sc}</div><div class="ms">${scoreTag(sc)}</div></div>
-    </div>
-    <div class="season-wrap">
-      <div class="season-title">Mejor época del año</div>
-      <div class="season-months">${seasonBar(spot.season)}</div>
-    </div>
-    <div class="detail-grid">
-      <div class="detail-block"><div class="db-title">Condiciones ideales</div><ul class="cond-list">${condsHtml}</ul></div>
-      <div class="detail-block"><div class="db-title">Cómo leerlo en Windguru</div><div class="spot-desc">${spot.desc}</div></div>
-    </div>
-    <div class="links-row">${linksHtml}</div>`;
+    ? '<div class="cached-banner">📊 Estimación estacional · sin peticiones API disponibles</div>'
+    : '<div class="real-data-banner">🛰️ Datos reales · Stormglass API · Ahora</div>';
+  var links = spot.links.map(function(l){ return '<a href="'+l.url+'" target="_blank" rel="noopener" class="ext-btn">↗ '+l.n+'</a>'; }).join('');
+  var conds = spot.conditions.map(function(c){ return '<li><span class="cond-key">'+c.k+'</span>'+c.v+'</li>'; }).join('');
+  var sbar = seasonBar(spot.season);
+  detail.innerHTML = banner +
+    '<div class="metrics-live"><div class="metric-box"><div class="ml">Ola</div><div class="mv">'+(data.waveH||'—')+'m</div><div class="ms">'+(data.period||'—')+'s periodo</div></div><div class="metric-box"><div class="ml">Viento</div><div class="mv">'+(data.windSpd||'—')+'<span style="font-size:11px"> km/h</span></div><div class="ms">'+(data.windDir||'—')+' · '+(off?'✅ offshore':'⚠️ onshore')+'</div></div><div class="metric-box"><div class="ml">Score</div><div class="mv" style="color:'+col+'">'+sc+'</div><div class="ms">'+scoreTag(sc)+'</div></div></div>' +
+    '<div class="season-wrap"><div class="season-title">Mejor época del año</div><div class="season-months">'+sbar+'</div><div style="display:flex;gap:10px;margin-top:5px;font-size:9px;color:var(--muted);"><span style="color:var(--green)">■</span>Épico <span style="color:var(--accent)">■</span>Bueno <span style="color:var(--yellow)">■</span>Regular <span style="color:var(--red)">■</span>Plano</div></div>' +
+    '<div class="detail-grid"><div class="detail-block"><div class="db-title">Condiciones ideales</div><ul class="cond-list">'+conds+'</ul></div><div class="detail-block"><div class="db-title">Cómo leerlo en Windguru</div><div class="spot-desc">'+spot.desc+'</div></div></div>' +
+    '<div class="links-row">'+links+'</div>';
 }
 
 render();
