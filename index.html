@@ -72,7 +72,60 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .metric-box .mv{font-family:var(--fh);font-size:18px;color:#fff;line-height:1;}
 .metric-box .ms{font-size:9px;color:var(--muted);margin-top:2px;}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
-@media(max-width:580px){.detail-grid{grid-template-columns:1fr;}.metrics-live{grid-template-columns:repeat(3,1fr);}}
+
+@media(max-width:600px){
+  .wrap{padding:16px 12px 60px;}
+
+  /* Header */
+  .hdr{flex-direction:column;gap:10px;margin-bottom:20px;}
+  .hdr-right{text-align:left;font-size:10px;line-height:1.9;}
+
+  /* Legend compacta */
+  .legend{gap:8px;padding:9px 12px;font-size:10px;}
+  .legend span:last-child{display:none;}
+
+  /* Section header */
+  .section-hdr{padding:13px 14px;gap:8px;}
+  .section-flag{font-size:18px;}
+  .section-title{font-size:14px;}
+  .section-meta{display:none;}
+  .section-count{display:none;}
+  .section-travel{font-size:11px;}
+
+  /* Spot header — la parte más problemática */
+  .spot-hdr{padding:11px 12px;flex-wrap:wrap;gap:6px;}
+  .spot-hdr-left{gap:8px;}
+  .spot-name{font-size:12px;}
+  .spot-type{font-size:8px;}
+
+  /* En móvil: ocultamos mini-meter y dist, dejamos solo score + flecha */
+  .mini-meter{display:none;}
+  .spot-dist{display:none;}
+  .level-pill{font-size:7px;padding:2px 6px;letter-spacing:.5px;}
+  .score-badge{font-size:17px;min-width:26px;}
+  .spot-hdr-right{gap:8px;}
+
+  /* Detail panel */
+  .spot-detail{padding:14px 12px 16px;}
+  .metrics-live{grid-template-columns:repeat(3,1fr);gap:6px;}
+  .metric-box{padding:8px 6px;}
+  .metric-box .mv{font-size:15px;}
+  .metric-box .ms{font-size:8px;}
+
+  /* Detail grid: una columna */
+  .detail-grid{grid-template-columns:1fr;}
+
+  /* Season bar */
+  .season-months{gap:2px;}
+  .month-pill{font-size:6px;padding:4px 1px;}
+
+  /* Links */
+  .links-row{gap:6px;}
+  .ext-btn{padding:6px 10px;font-size:9px;}
+
+  /* Disclaimer */
+  .disclaimer{font-size:9px;}
+}
 .detail-block{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;}
 .db-title{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:500;}
 .cond-list{list-style:none;}
